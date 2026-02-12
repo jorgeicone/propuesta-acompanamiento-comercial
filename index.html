@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Fortalecimiento Comercial - Metodología "Aprender Haciendo"</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #05445e;
+            --secondary: #147e93;
+            --accent: #029b7;
+            --accent-light: #1ac8db;
+            --success: #359830;
+            --warning: #e1a923;
+            --highlight: #f9c911;
+            --neutral-dark: #616161;
+            --neutral: #8c756a;
+            --light-blue: #38b6ff;
+            --bg-dark: #0a0e27;
+            --bg-card: #1a2332;
+            --text-light: #ebfdff;
+            --text-cream: #d8d7bc;
+            --glow: rgba(26, 200, 219, 0.5);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at top, rgba(5, 68, 94, 0.3), transparent),
+                        radial-gradient(ellipse at bottom, rgba(20, 126, 147, 0.2), transparent);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(26, 200, 219, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 200, 219, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 20s linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+            }
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--highlight);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s ease;
+            mix-blend-mode: difference;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--highlight), var(--warning));
+            color: var(--bg-dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--highlight), var(--accent-light), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: gradientShift 6s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: var(--text-cream);
+            max-width: 900px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .nav-tab {
+            background: rgba(26, 35, 50, 0.6);
+            backdrop-filter: blur(10px);
+            color: var(--text-light);
+            border: 2px solid transparent;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(26, 200, 219, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26, 200, 219, 0.3);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--success), var(--accent-light));
+            border-color: var(--highlight);
+            box-shadow: 0 10px 40px rgba(26, 200, 219, 0.5);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(26, 35, 50, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(26, 200, 219, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(26, 200, 219, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(26, 200, 219, 0.3);
+        }
+
+        .card h2 {
+            color: var(--highlight);
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .card h3 {
+            color: var(--accent-light);
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Methodology Section - FOCUS */
+        .methodology-hero {
+            background: linear-gradient(135deg, rgba(20, 126, 147, 0.4), rgba(5, 68, 94, 0.4));
+            backdrop-filter: blur(20px);
+            padding: 4rem 3rem;
+            border-radius: 24px;
+            margin: 3rem 0;
+            border: 3px solid var(--accent-light);
+            box-shadow: 0 20px 60px rgba(26, 200, 219, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .methodology-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(249, 201, 17, 0.1) 0%, transparent 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .methodology-hero h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--highlight);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .methodology-hero p {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--text-cream);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        /* 6 Steps Grid - CORE METHODOLOGY */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .step-card {
+            background: rgba(26, 35, 50, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 3px solid transparent;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(26, 200, 219, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .step-card:hover::before {
+            opacity: 1;
+        }
+
+        .step-card:hover {
+            border-color: var(--highlight);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(249, 201, 17, 0.5);
+        }
+
+        /* Different border colors for each step */
+        .step-card:nth-child(1) { border-color: var(--primary); }
+        .step-card:nth-child(2) { border-color: var(--secondary); }
+        .step-card:nth-child(3) { border-color: var(--accent-light); }
+        .step-card:nth-child(4) { border-color: var(--success); }
+        .step-card:nth-child(5) { border-color: var(--warning); }
+        .step-card:nth-child(6) { border-color: var(--highlight); }
+
+        .step-number {
+            background: linear-gradient(135deg, var(--success), var(--accent-light));
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(53, 152, 48, 0.5);
+            font-family: 'Space Mono', monospace;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-title {
+            color: var(--highlight);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-description {
+            color: var(--text-cream);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-ai-boost {
+            background: rgba(249, 201, 17, 0.1);
+            border-left: 3px solid var(--highlight);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-ai-boost strong {
+            color: var(--highlight);
+            font-size: 1rem;
+        }
+
+        .step-ai-boost p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            line-height: 1.6;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(20, 126, 147, 0.3), rgba(60, 79, 98, 0.3));
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(26, 200, 219, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(26, 200, 219, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover::after {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--highlight);
+            box-shadow: 0 20px 50px rgba(249, 201, 17, 0.4);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--highlight);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: 'Space Mono', monospace;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            color: var(--text-cream);
+            font-size: 1.1rem;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-light), var(--success));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            background: rgba(26, 35, 50, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--success);
+            transition: all 0.4s ease;
+            position: relative;
+            animation: slideInLeft 0.6s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item:hover {
+            border-left-color: var(--highlight);
+            transform: translateX(15px);
+            box-shadow: 0 15px 40px rgba(26, 200, 219, 0.3);
+        }
+
+        .timeline-month {
+            color: var(--highlight);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .week-item {
+            background: rgba(20, 126, 147, 0.2);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 12px;
+            border-left: 3px solid var(--accent-light);
+            transition: all 0.3s ease;
+        }
+
+        .week-item:hover {
+            background: rgba(20, 126, 147, 0.4);
+            transform: translateX(10px);
+        }
+
+        .week-title {
+            color: var(--accent-light);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        /* List Items */
+        .list-item {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .list-item:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .list-item:hover:before {
+            transform: translateX(5px);
+            color: var(--highlight);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(249, 201, 17, 0.1), rgba(225, 169, 35, 0.1));
+            border-left: 4px solid var(--highlight);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-box:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(249, 201, 17, 0.2);
+        }
+
+        .highlight-box strong {
+            color: var(--highlight);
+            font-size: 1.2rem;
+        }
+
+        /* Team Section */
+        .team-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, rgba(60, 79, 98, 0.6), rgba(20, 126, 147, 0.4));
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(53, 152, 48, 0.5);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--highlight);
+            box-shadow: 0 25px 60px rgba(53, 152, 48, 0.5);
+        }
+
+        .team-name {
+            color: var(--highlight);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .team-role {
+            color: var(--text-cream);
+            font-style: italic;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            background: linear-gradient(135deg, var(--success), var(--accent-light));
+            color: white;
+            border: none;
+            padding: 1.8rem 4rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 3rem auto;
+            display: block;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(53, 152, 48, 0.5);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(53, 152, 48, 0.7);
+        }
+
+        /* Empresas Section */
+        .empresas-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .empresa-card {
+            background: rgba(26, 35, 50, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(26, 200, 219, 0.4);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .empresa-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--highlight);
+            box-shadow: 0 15px 45px rgba(26, 200, 219, 0.4);
+        }
+
+        .empresa-name {
+            color: var(--highlight);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .empresa-location {
+            color: var(--accent-light);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Investment Section */
+        .investment-section {
+            background: linear-gradient(135deg, rgba(20, 126, 147, 0.4), rgba(5, 68, 94, 0.4));
+            backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: 24px;
+            margin: 3rem 0;
+            text-align: center;
+            border: 3px solid var(--highlight);
+            box-shadow: 0 20px 60px rgba(249, 201, 17, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price {
+            font-size: 4rem;
+            color: var(--highlight);
+            font-weight: 900;
+            margin: 2rem 0;
+            font-family: 'Space Mono', monospace;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 30px rgba(249, 201, 17, 0.5);
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--success), var(--accent-light), var(--highlight));
+            z-index: 10000;
+            transition: width 0.3s ease;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(5, 68, 94, 0.5);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(5, 68, 94, 0.7);
+        }
+
+        .scroll-top::before {
+            content: '↑';
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tab {
+                padding: 1rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                margin-left: 40px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator" id="progressBar"></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <!-- Floating Particles -->
+    <script>
+        for(let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            document.body.appendChild(particle);
+        }
+    </script>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="ai-badge">✨ METODOLOGÍA "APRENDER HACIENDO" + IA</div>
+        <h1>Programa de Fortalecimiento Comercial</h1>
+        <p>Para Kotti (Bogotá) y Creaciones Milan (Cali)</p>
+        <p style="margin-top: 1rem; font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--accent-light);">Acompañamiento Práctico en Comercialización y Ventas</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('metodologia')">
+                <span>🎯 Metodología (6 Pasos)</span>
+            </button>
+            <button class="nav-tab" onclick="showSection('resumen')">
+                <span>📊 Resumen</span>
+            </button>
+            <button class="nav-tab" onclick="showSection('cronograma')">
+                <span>📅 Cronograma</span>
+            </button>
+            <button class="nav-tab" onclick="showSection('equipo')">
+                <span>👥 Equipo</span>
+            </button>
+            <button class="nav-tab" onclick="showSection('inversion')">
+                <span>💰 Inversión</span>
+            </button>
+        </div>
+
+        <!-- METODOLOGÍA SECTION - PRIORITY -->
+        <div id="metodologia" class="content-section active">
+            <div class="methodology-hero">
+                <h2>🎯 Metodología "Aprender Haciendo"</h2>
+                <p>Un proceso práctico de fortalecimiento enfocado en mejorar capacidades comerciales y aumentar ventas reales mediante un acompañamiento especializado en comercialización y ventas, potenciado con Inteligencia Artificial.</p>
+            </div>
+
+            <div class="card">
+                <h2>📋 El Proceso: 6 Pasos Fundamentales</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; color: var(--text-cream);">
+                    Nuestro programa se estructura en 6 pasos esenciales que han sido diseñados específicamente para emprendedores de productos promocionales. Cada paso incluye acompañamiento del consultor experto y herramientas de IA para maximizar resultados.
+                </p>
+            </div>
+
+            <!-- THE 6 CORE STEPS -->
+            <div class="steps-grid">
+                <!-- PASO 1 -->
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Diagnóstico Inicial al Emprendimiento</h3>
+                    <p class="step-description">
+                        Evaluación integral del estado actual de tu emprendimiento. Analizamos tus fortalezas, debilidades, oportunidades de mejora, recursos disponibles, experiencia comercial y capacidades actuales para establecer una línea base clara.
+                    </p>
+                    <div class="step-ai-boost">
+                        <strong>🤖 Potenciado con IA:</strong>
+                        <p>Análisis automatizado de datos históricos de ventas, benchmarking con la competencia, identificación predictiva de brechas comerciales y generación de insights accionables.</p>
+                    </div>
+                </div>
+
+                <!-- PASO 2 -->
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Definición de Cliente Ideal y Enfoque Comercial</h3>
+                    <p class="step-description">
+                        Construcción del perfil de tu cliente ideal basado en datos, características demográficas, comportamiento de compra y necesidades específicas. Desarrollamos un enfoque comercial estratégico alineado con tu propuesta de valor.
+                    </p>
+                    <div class="step-ai-boost">
+                        <strong>🤖 Potenciado con IA:</strong>
+                        <p>Segmentación inteligente con algoritmos de machine learning, análisis de patrones de comportamiento, predicción de lifetime value y creación automática de buyer personas basadas en datos reales.</p>
+                    </div>
+                </div>
+
+                <!-- PASO 3 -->
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Construcción de Propuesta de Valor y Portafolio</h3>
+                    <p class="step-description">
+                        Desarrollo de un portafolio orientado a soluciones, no solo productos. Trabajamos en argumentación comercial, casos de éxito, material de ventas profesional y diferenciación competitiva. Ya cuentas con herramientas e insumos previos que optimizaremos.
+                    </p>
+                    <div class="step-ai-boost">
+                        <strong>🤖 Potenciado con IA:</strong>
+                        <p>Generación automática de propuestas comerciales con GPT, optimización de argumentos de venta con NLP, creación de presentaciones visuales interactivas y biblioteca digital de casos de éxito.</p>
+                    </div>
+                </div>
+
+                <!-- PASO 4 -->
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Entrenamiento Práctico en Técnicas de Venta</h3>
+                    <p class="step-description">
+                        Capacitación hands-on en venta consultiva, manejo profesional de objeciones, técnicas de cierre efectivo y comunicación persuasiva. Incluye role-playing, simulaciones de situaciones reales y retroalimentación continua.
+                    </p>
+                    <div class="step-ai-boost">
+                        <strong>🤖 Potenciado con IA:</strong>
+                        <p>Simuladores de ventas con chatbots avanzados, análisis de lenguaje corporal y tono de voz con IA, feedback instantáneo en tiempo real y escenarios adaptativos según tu progreso.</p>
+                    </div>
+                </div>
+
+                <!-- PASO 5 -->
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3 class="step-title">Trabajo de Campo con Acompañamiento</h3>
+                    <p class="step-description">
+                        El consultor te acompaña directamente en actividades comerciales reales: visitas a clientes potenciales, reuniones comerciales, participación en ferias o eventos, y situaciones de venta real. Aprendizaje experiencial en el terreno.
+                    </p>
+                    <div class="step-ai-boost">
+                        <strong>🤖 Potenciado con IA:</strong>
+                        <p>Asistente móvil con información del cliente en tiempo real, sugerencias inteligentes durante negociaciones, captura automática de datos de la reunión y análisis post-venta con recomendaciones.</p>
+                    </div>
+                </div>
+
+                <!-- PASO 6 -->
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h3 class="step-title">Estrategias de Captación y Seguimiento</h3>
+                    <p class="step-description">
+                        Implementación de estrategias para conseguir nuevos clientes: prospección efectiva, networking estratégico, construcción de base de datos cualificada, seguimiento post-venta estructurado y técnicas de fidelización que generan recompra.
+                    </p>
+                    <div class="step-ai-boost">
+                        <strong>🤖 Potenciado con IA:</strong>
+                        <p>Prospección automatizada con web scraping ético, secuencias de email marketing inteligentes, CRM con scoring automático de leads, recordatorios de seguimiento y análisis predictivo de cierre.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🔄 Ciclo de Aprendizaje Continuo</h2>
+                <div class="highlight-box">
+                    <p style="line-height: 1.8;">
+                        Estos 6 pasos se repiten y profundizan a lo largo de los 3 meses del programa. Cada sesión presencial combina teoría con práctica inmediata, y el acompañamiento del consultor en situaciones reales permite un <strong>aprendizaje experiencial</strong> que se traduce en resultados tangibles y capacidades sostenibles.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESUMEN SECTION -->
+        <div id="resumen" class="content-section">
+            <div class="card">
+                <h2>🎯 Objetivo del Programa</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    Desarrollar un proceso práctico de fortalecimiento para emprendedores de productos promocionales (Kotti en Bogotá y Creaciones Milan en Cali), enfocado en mejorar sus capacidades comerciales y aumentar sus ventas reales mediante un acompañamiento especializado en comercialización y ventas con metodología <strong style="color: var(--highlight);">"Aprender Haciendo"</strong>, potenciado con herramientas de Inteligencia Artificial.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Meses de Acompañamiento<br>Mayo - Junio - Julio 2025</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Emprendimientos<br>Transformados</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Pasos de la<br>Metodología</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">24</span>
+                    <span class="stat-label">Sesiones Presenciales<br>+ Seguimiento Virtual</span>
+                </div>
+            </div>
+
+            <div class="empresas-section">
+                <div class="empresa-card">
+                    <div class="empresa-name">🎁 Kotti</div>
+                    <div class="empresa-location">📍 Bogotá</div>
+                    <p style="margin-top: 1.5rem; color: var(--text-cream); line-height: 1.6;">Productos promocionales y corporativos con enfoque en innovación y personalización</p>
+                </div>
+                <div class="empresa-card">
+                    <div class="empresa-name">✨ Creaciones Milan</div>
+                    <div class="empresa-location">📍 Cali</div>
+                    <p style="margin-top: 1.5rem; color: var(--text-cream); line-height: 1.6;">Productos promocionales personalizados con excelencia en servicio al cliente</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎓 Modalidad de Trabajo</h2>
+                <div class="highlight-box">
+                    <strong>Aprendizaje Experiencial + Tecnología:</strong>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        Cada sesión combina teoría con práctica inmediata en campo. El consultor acompaña en ventas reales, reuniones comerciales, ferias y actividades similares. Todo complementado con herramientas de IA para maximizar el aprendizaje y los resultados.
+                    </p>
+                </div>
+                
+                <h3>Distribución Mensual</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">🗓️</span>
+                        <span class="stat-label"><strong>Kotti (Bogotá)</strong><br>1 día presencial por semana<br>(4 sesiones/mes)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">🗓️</span>
+                        <span class="stat-label"><strong>Creaciones Milan (Cali)</strong><br>2 días en semana 1 y semana 3<br>(4 sesiones/mes)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRONOGRAMA SECTION -->
+        <div id="cronograma" class="content-section">
+            <div class="card">
+                <h2>📅 Cronograma de 3 Meses</h2>
+                <p style="font-size: 1.2rem;">Estructura detallada del programa con implementación de los 6 pasos de la metodología</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-month">🗓️ MES 1 - MAYO: Diagnóstico y Fundamentos</div>
+                    <p style="color: var(--accent-light); margin-bottom: 1.5rem; font-size: 1.1rem;"><strong>Foco: Pasos 1, 2 y 3</strong></p>
+                    
+                    <div class="timeline-weeks">
+                        <div class="week-item">
+                            <div class="week-title">Semana 1</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">PASO 1: Diagnóstico inicial completo del emprendimiento</div>
+                            <div class="list-item">Análisis de situación actual y brechas comerciales</div>
+                            <div class="list-item">Configuración de herramientas de IA</div>
+                            
+                            <p style="margin-top: 1rem;"><strong>Creaciones Milan (Cali) - 2 días:</strong></p>
+                            <div class="list-item">Día 1: PASO 1 - Diagnóstico profundo y mapeo de procesos</div>
+                            <div class="list-item">Día 2: PASO 2 - Definición de cliente ideal y segmentación</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 2</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">PASO 2: Definición de cliente ideal con IA</div>
+                            <div class="list-item">Desarrollo de enfoque comercial estratégico</div>
+                            <div class="list-item">Inicio de construcción de propuesta de valor</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 3</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">PASO 3: Construcción de portafolio de soluciones</div>
+                            <div class="list-item">Desarrollo de argumentos comerciales</div>
+                            <div class="list-item">Creación de material de ventas con IA</div>
+                            
+                            <p style="margin-top: 1rem;"><strong>Creaciones Milan (Cali) - 2 días:</strong></p>
+                            <div class="list-item">Día 1: PASO 3 - Portafolio orientado a soluciones</div>
+                            <div class="list-item">Día 2: Casos de éxito y material comercial</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 4</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">Refinamiento de propuesta de valor</div>
+                            <div class="list-item">Preparación para entrenamiento práctico</div>
+                            <div class="list-item">Primeras simulaciones de venta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-month">🗓️ MES 2 - JUNIO: Entrenamiento y Práctica</div>
+                    <p style="color: var(--accent-light); margin-bottom: 1.5rem; font-size: 1.1rem;"><strong>Foco: Pasos 4 y 5</strong></p>
+                    
+                    <div class="timeline-weeks">
+                        <div class="week-item">
+                            <div class="week-title">Semana 1</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">PASO 4: Entrenamiento en técnicas de venta consultiva</div>
+                            <div class="list-item">Role-playing y simulaciones con IA</div>
+                            <div class="list-item">Manejo de objeciones</div>
+                            
+                            <p style="margin-top: 1rem;"><strong>Creaciones Milan (Cali) - 2 días:</strong></p>
+                            <div class="list-item">Día 1: PASO 4 - Entrenamiento práctico intensivo</div>
+                            <div class="list-item">Día 2: Simuladores de venta y cierre</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 2</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">PASO 5: Primera sesión de trabajo de campo</div>
+                            <div class="list-item">Acompañamiento a visita comercial real</div>
+                            <div class="list-item">Análisis y retroalimentación inmediata</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 3</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">PASO 5: Acompañamiento a reunión comercial</div>
+                            <div class="list-item">Práctica de presentación de propuestas</div>
+                            <div class="list-item">Asistente IA en campo</div>
+                            
+                            <p style="margin-top: 1rem;"><strong>Creaciones Milan (Cali) - 2 días:</strong></p>
+                            <div class="list-item">Día 1: PASO 5 - Trabajo de campo con consultor</div>
+                            <div class="list-item">Día 2: Acompañamiento en feria/evento comercial</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 4</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">Trabajo de campo intensivo</div>
+                            <div class="list-item">Múltiples visitas a clientes potenciales</div>
+                            <div class="list-item">Evaluación de desempeño comercial</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-month">🗓️ MES 3 - JULIO: Autonomía y Sostenibilidad</div>
+                    <p style="color: var(--accent-light); margin-bottom: 1.5rem; font-size: 1.1rem;"><strong>Foco: Paso 6 y Consolidación</strong></p>
+                    
+                    <div class="timeline-weeks">
+                        <div class="week-item">
+                            <div class="week-title">Semana 1</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">PASO 6: Estrategias de prospección y captación</div>
+                            <div class="list-item">Construcción de base de datos cualificada</div>
+                            <div class="list-item">Automatizaciones con IA</div>
+                            
+                            <p style="margin-top: 1rem;"><strong>Creaciones Milan (Cali) - 2 días:</strong></p>
+                            <div class="list-item">Día 1: PASO 6 - Networking y captación estratégica</div>
+                            <div class="list-item">Día 2: Seguimiento y fidelización con IA</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 2</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">Refinamiento de estrategias de seguimiento</div>
+                            <div class="list-item">Técnicas de fidelización de clientes</div>
+                            <div class="list-item">Setup de CRM inteligente</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 3</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">Acompañamiento con supervisión reducida</div>
+                            <div class="list-item">Validación de autonomía comercial</div>
+                            <div class="list-item">Plan de mejora continua</div>
+                            
+                            <p style="margin-top: 1rem;"><strong>Creaciones Milan (Cali) - 2 días:</strong></p>
+                            <div class="list-item">Día 1: Últimas actividades de campo</div>
+                            <div class="list-item">Día 2: Transferencia de conocimiento final</div>
+                        </div>
+
+                        <div class="week-item">
+                            <div class="week-title">Semana 4</div>
+                            <p><strong>Kotti (Bogotá) - 1 día:</strong></p>
+                            <div class="list-item">Sesión de cierre del programa</div>
+                            <div class="list-item">Entrega de informe final y recomendaciones</div>
+                            <div class="list-item">Plan de acción estratégico post-programa</div>
+                            <div class="list-item">Celebración de logros alcanzados</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Resumen de Sesiones</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Sesiones Kotti<br>(Bogotá)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Sesiones Creaciones Milan<br>(Cali)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Total Sesiones<br>Presenciales</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Seguimiento Virtual<br>Continuo + IA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EQUIPO SECTION -->
+        <div id="equipo" class="content-section">
+            <div class="card">
+                <h2>👥 Equipo de Consultores Expertos</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    Profesionales especializados en comercialización, ventas y desarrollo empresarial con amplia experiencia en acompañamiento práctico a emprendedores.
+                </p>
+            </div>
+
+            <div class="team-section">
+                <div class="team-card">
+                    <div class="team-name">William Mojica</div>
+                    <div class="team-role">Gerente de Proyectos | Consultor en I+D</div>
+                    <p style="margin-top: 2rem; text-align: left; color: var(--text-cream); line-height: 1.7;">
+                        <strong style="color: var(--highlight);">Experiencia:</strong><br>
+                        • Gestión de proyectos de transformación empresarial<br>
+                        • Consultoría en innovación y desarrollo<br>
+                        • Acompañamiento estratégico a emprendimientos<br>
+                        • Implementación de metodologías ágiles<br>
+                        • Integración de soluciones tecnológicas
+                    </p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-name">Consultor Comercial</div>
+                    <div class="team-role">Especialista en Ventas y Comercialización</div>
+                    <p style="margin-top: 2rem; text-align: left; color: var(--text-cream); line-height: 1.7;">
+                        <strong style="color: var(--highlight);">Experiencia:</strong><br>
+                        • Fortalecimiento de capacidades comerciales<br>
+                        • Desarrollo de estrategias de ventas<br>
+                        • Entrenamiento práctico "aprender haciendo"<br>
+                        • Acompañamiento en campo con clientes reales<br>
+                        • Metodologías de venta consultiva
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🤝 Compromiso del Equipo</h2>
+                <div class="highlight-box">
+                    <p style="line-height: 1.8;">
+                        Nuestro equipo se compromete a brindar un <strong>acompañamiento personalizado, cercano y práctico</strong>, enfocado en generar <strong>resultados tangibles</strong> en las ventas de cada emprendimiento. Estaremos presentes no solo en las sesiones programadas, sino disponibles para consultas y seguimiento continuo durante todo el programa. La combinación de experiencia humana + herramientas de IA garantiza un aprendizaje efectivo y sostenible.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📋 Entregables Completos</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">📄</span>
+                        <span class="stat-label">Diagnóstico inicial<br>completo</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">🎯</span>
+                        <span class="stat-label">Cliente ideal y<br>enfoque comercial</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">💼</span>
+                        <span class="stat-label">Portafolio de soluciones<br>estructurado</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">🎨</span>
+                        <span class="stat-label">Material comercial<br>profesional</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">📊</span>
+                        <span class="stat-label">Base de datos<br>cualificada</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">🔧</span>
+                        <span class="stat-label">Herramientas de<br>seguimiento + IA</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">📈</span>
+                        <span class="stat-label">Informes mensuales<br>de progreso</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">🚀</span>
+                        <span class="stat-label">Plan estratégico<br>post-programa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INVERSIÓN SECTION -->
+        <div id="inversion" class="content-section">
+            <div class="card">
+                <h2>💰 Inversión del Programa</h2>
+                <p style="font-size: 1.2rem;">Programa integral de 3 meses con acompañamiento personalizado para dos emprendimientos + plataforma tecnológica</p>
+            </div>
+
+            <div class="investment-section">
+                <h2 style="color: var(--text-light); margin-bottom: 1rem; position: relative; z-index: 1;">Inversión Total del Programa</h2>
+                <div class="price">A Cotizar</div>
+                <p style="color: var(--text-cream); font-size: 1.3rem; position: relative; z-index: 1; margin-top: 1rem;">Incluye todo lo especificado + herramientas de IA</p>
+            </div>
+
+            <div class="card">
+                <h2>✅ Incluye</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">🎯</span>
+                        <span class="stat-label"><strong>24 Sesiones Presenciales</strong><br>12 en Bogotá + 12 en Cali</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">🤖</span>
+                        <span class="stat-label"><strong>Herramientas de IA</strong><br>CRM + Chatbot + Analytics</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">📊</span>
+                        <span class="stat-label"><strong>Acompañamiento 24/7</strong><br>Virtual + Asistente IA</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">📁</span>
+                        <span class="stat-label"><strong>Todos los Entregables</strong><br>8+ documentos clave</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 2rem;">
+                    <strong>El paquete completo incluye:</strong>
+                    <div class="list-item">Implementación completa de los 6 pasos de la metodología</div>
+                    <div class="list-item">Trabajo de campo real con acompañamiento del consultor</div>
+                    <div class="list-item">Material comercial profesional personalizado</div>
+                    <div class="list-item">Herramientas de IA configuradas y listas para usar</div>
+                    <div class="list-item">Acceso a plataforma digital durante el programa</div>
+                    <div class="list-item">Capacitación en uso de todas las herramientas</div>
+                    <div class="list-item">Soporte técnico y consultoría continua</div>
+                    <div class="list-item">Informes mensuales de avance y resultados</div>
+                    <div class="list-item">Plan estratégico para continuar post-programa</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📋 Condiciones de Pago</h2>
+                <div class="highlight-box">
+                    <div class="list-item">Modalidad de pago a definir según acuerdo entre las partes</div>
+                    <div class="list-item">Posibilidad de pago fraccionado mensual</div>
+                    <div class="list-item">Facturación formal y profesional</div>
+                    <div class="list-item">Contrato de prestación de servicios</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎁 Valor Agregado</h2>
+                <div class="highlight-box">
+                    <p><strong style="font-size: 1.3rem; color: var(--highlight);">Más allá de la consultoría tradicional:</strong></p>
+                    <div style="margin-top: 1.5rem;">
+                        <div class="list-item">Acompañamiento REAL en campo con clientes reales</div>
+                        <div class="list-item">Aprendizaje experiencial, no solo teórico</div>
+                        <div class="list-item">Networking y conexiones estratégicas</div>
+                        <div class="list-item">Resultados medibles en ventas concretas</div>
+                        <div class="list-item">Construcción de capacidades sostenibles a largo plazo</div>
+                        <div class="list-item">Herramientas tecnológicas que siguen trabajando después del programa</div>
+                        <div class="list-item">Metodología probada específica para productos promocionales</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="cta-button" onclick="alert('Para más información y cotización personalizada, contacte al equipo de consultores.')">
+                📞 Solicitar Reunión Informativa
+            </button>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()"></div>
+
+    <!-- Footer -->
+    <div style="background: rgba(5, 68, 94, 0.4); backdrop-filter: blur(10px); padding: 3rem 2rem; text-align: center; margin-top: 5rem; border-top: 1px solid rgba(26, 200, 219, 0.3);">
+        <p style="color: var(--text-cream); font-size: 1.1rem; margin-bottom: 1rem;">Desarrollado por William Mojica y Equipo de Consultoría | 2025</p>
+        <p style="color: var(--accent-light); font-size: 1rem;">Programa de Fortalecimiento Comercial - Metodología "Aprender Haciendo" + IA</p>
+        <p style="color: var(--highlight); font-size: 0.9rem; margin-top: 1rem; font-family: 'Space Mono', monospace;">6 Pasos para el Éxito Comercial</p>
+    </div>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('customCursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Navigation
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.closest('.nav-tab').classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+
+            // Show/hide scroll to top button
+            const scrollTop = document.getElementById('scrollTop');
+            if (winScroll > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .step-card, .team-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
